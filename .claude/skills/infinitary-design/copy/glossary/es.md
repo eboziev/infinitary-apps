@@ -46,6 +46,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | bot (a Discord bot) | bot | Masculine, «el bot»; Discord's own word. |
 | branch | rama | GitHub's Spanish docs say "rama"; "la rama principal". |
 | bring up to date | poner al día | "lo haya puesto al día"; used where English says rebase or resolve a conflict. |
+| browser (a web browser paired with the first mate) | navegador | The button is + Un navegador, like + Una computadora. |
 | builder (the crewmate whose change a review reads) | quien construyó el cambio | The crewmate whose change a review reads; "el proveedor de quien construyó el cambio". |
 | built in place, builds in place | construido en el lugar, construye en el lugar | Delivery with no working copy and no pull request. |
 | Calendar, Drive, Docs, Sheets (Google's products) | Calendar, Drive, Documentos, Hojas de cálculo | Google's own Spanish names; Gmail stays Gmail. |
@@ -55,6 +56,8 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Cancel move (a task's move that waits) | Cancelar la mudanza | The record's button while the move waits. |
 | captain | capitán | The usual word a crew uses for a ship's captain; masculine default form, see the register lines above; lowercase in the middle of a sentence, also as a form of address. |
 | card | tarjeta | Feminine: "Revisada", "Escrita". |
+| certificate (the HTTPS certificate Tailscale gives a computer's name) | certificado | "certificado HTTPS", as the Tailscale rows already say. |
+| certificate log (public, where certificates are recorded) | registro de certificados | "registros públicos de certificados". |
 | Chat (card button) | Conversar | A verb, as buttons are; pages name it as the button shows, never "Chat". |
 | CI's queue (where a check run waits) | cola de su CI | As the app says it: «esperando en la cola de su CI». |
 | claim (a recorded relationship) | afirmación | "Afirmación registrada". |
@@ -188,6 +191,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Only this time (secrets approval button) | Solo esta vez | Gives the secret to one run. |
 | out of reach | fuera de alcance | Never "desconectado" or "sin conexión". |
 | Overruled (the Wrapped number) | Corregidas | |
+| pair / paired (a browser with the first mate) | vincular / vinculado | As paired devices are "dispositivos vinculados". |
 | panel | panel | |
 | part (of a task) | parte | Feminine: "todas las partes". |
 | passcode (iOS) | código | As in Apple's "Face ID y código". |
@@ -205,6 +209,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | preset (keyboard) | preajuste | |
 | press (a button or key) | presionar | Chosen over "pulsar" as the more widely shared word; "pulsa Z" kept in one tight hint. |
 | priority: urgent / high / normal / low (a task's) | Urgente / Alta / Normal / Baja | The record's Priority cell, the priority mark's label and Tasks' By priority headers; normal shows only as a header. |
+| private window (a browser's) | ventana privada | "fuera de una ventana privada". |
 | project | proyecto | |
 | project files (a repository's `.infinitary` folder) | archivos del proyecto | The docs page and glossary entry for the folder. |
 | prompt (an automation's) | indicación | What the first mate is told on a schedule, as in "Indicación de la tarea"; never "prompt". |
@@ -272,6 +277,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | tablet | tableta | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Kept as Git says it, masculine ("un tag"), so it never reads as a task's "etiqueta". |
 | tag (a project's name for a kind of task) | etiqueta | The app's own word ("Etiquetas", "Por etiqueta"), the usual Spanish for a label that sorts things; feminine, plural "etiquetas"; the verb is "etiquetar" and a task "lleva" a tag ("las tareas que la llevan"). |
+| tailnet (a person's Tailscale network) | tu red de Tailscale | Never "tailnet", as the Tailscale rows already say. |
 | task | tarea | Feminine, so feed lines agree: "Iniciada", "Terminada", "Fusionada". |
 | task board / its lanes | tablero de tareas / Esperándote, Pendientes, En cola, Trabajando, Terminadas · 7 d | |
 | tenant (a Microsoft Entra tenant) | inquilino | Microsoft's own Spanish word ("restricciones de inquilino"); in the administrator guide's section on the crew's browser. |
