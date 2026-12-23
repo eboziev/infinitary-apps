@@ -1485,9 +1485,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     return services.placed.answer(actor.deviceId, channel, request);
   };
 
-  // A view's watch of a task's browser (docs/task-browser.md, "The view"):
-  // the captain's alone, wherever they sit, and its pictures go back to the
-  // window or connection that asked.
   /**
    * A paired browser's frames, asked on its own connection: a window or
    * device that is no paired browser is refused, and a browser's mounts go
@@ -1515,6 +1512,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     return answer;
   };
 
+  // A view's watch of a task's browser (docs/task-browser.md, "The view"):
+  // the captain's alone, wherever they sit, and its pictures go back to the
+  // window or connection that asked.
   const answerViewer = async (
     channel: CoreInvokeChannel,
     rawArgs: unknown,
