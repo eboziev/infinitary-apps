@@ -74274,6 +74274,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `متصفح`;
+      case "cs":
+        return `Prohlížeč`;
       case "de":
         return `Einen Browser`;
       case "es":
@@ -74307,6 +74309,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `رمز رابط المتصفح على اسم هذا الحاسوب في Tailscale`;
+      case "cs":
+        return `Kód odkazu pro prohlížeč na tailscalovém jméně tohoto počítače`;
       case "de":
         return `Code für den Browser-Link unter dem Tailscale-Namen dieses Computers`;
       case "es":
@@ -74340,6 +74344,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `مفتوح الآن`;
+      case "cs":
+        return `Otevřeno teď`;
       case "de":
         return `Gerade geöffnet`;
       case "es":
@@ -74373,6 +74379,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `نسخ الرابط`;
+      case "cs":
+        return `Kopírovat odkaz`;
       case "de":
         return `Link kopieren`;
       case "es":
@@ -74406,6 +74414,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `انتهت صلاحية رابط المتصفح قبل أن يستخدمه أي متصفح.`;
+      case "cs":
+        return `Platnost odkazu pro prohlížeč vypršela dřív, než ho nějaký prohlížeč použil.`;
       case "de":
         return `Der Browser-Link ist abgelaufen, bevor ein Browser ihn genutzt hat.`;
       case "es":
@@ -74439,6 +74449,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تعذّر على Infinitary إنشاء رابط للمتصفح. حاول مرة أخرى.`;
+      case "cs":
+        return `Aplikace Infinitary nedokázala vytvořit odkaz pro prohlížeč. Zkuste to znovu.`;
       case "de":
         return `Infinitary konnte keinen Browser-Link erstellen. Versuch es noch einmal.`;
       case "es":
@@ -74474,6 +74486,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `${browser} على ${system}`;
+      case "cs":
+        return `${browser} v systému ${system}`;
       case "de":
         return `${browser} auf ${system}`;
       case "es":
@@ -74507,6 +74521,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا تسمح سياسة مؤسستك لأي متصفح بفتح نائب القبطان.`;
+      case "cs":
+        return `Zásady vaší organizace nedovolují žádnému prohlížeči otevřít vašeho prvního důstojníka.`;
       case "de":
         return `Die Richtlinie deiner Organisation erlaubt keinem Browser, deinen ersten Offizier zu öffnen.`;
       case "es":
@@ -74540,6 +74556,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `فتح`;
+      case "cs":
+        return `Otevřít`;
       case "de":
         return `Öffnen`;
       case "es":
@@ -74573,6 +74591,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `انتهت صلاحية هذا الرابط. أنشئ رابطًا جديدًا من + متصفح في الإعدادات ← الأجهزة على حاسوب نائب القبطان.`;
+      case "cs":
+        return `Platnost tohoto odkazu vypršela. Vytvořte nový pomocí + Prohlížeč v Nastavení → Zařízení na počítači vašeho prvního důstojníka.`;
       case "de":
         return `Dieser Link ist abgelaufen. Erstelle auf dem Computer deines ersten Offiziers mit + Einen Browser in Einstellungen → Geräte einen neuen.`;
       case "es":
@@ -74606,6 +74626,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا يستطيع هذا المتصفح الاحتفاظ بمفتاح، لذا لا يمكن إقرانه. افتح الرابط في إصدار حديث من Chrome أو Edge أو Firefox أو Safari، خارج النافذة الخاصة.`;
+      case "cs":
+        return `Tento prohlížeč neumí uchovat klíč, takže se nemůže spárovat. Otevřete odkaz v aktuálním Chromu, Edgi, Firefoxu nebo Safari mimo anonymní okno.`;
       case "de":
         return `Dieser Browser kann keinen Schlüssel aufbewahren und sich deshalb nicht koppeln. Öffne den Link in einem aktuellen Chrome, Edge, Firefox oder Safari, außerhalb eines privaten Fensters.`;
       case "es":
@@ -74639,6 +74661,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `هذا المتصفح غير مقترن بنائب القبطان. افتح رابطًا من + متصفح في الإعدادات ← الأجهزة على حاسوب نائب القبطان.`;
+      case "cs":
+        return `Tento prohlížeč není spárovaný s vaším prvním důstojníkem. Otevřete odkaz z + Prohlížeč v Nastavení → Zařízení na počítači vašeho prvního důstojníka.`;
       case "de":
         return `Dieser Browser ist nicht mit deinem ersten Offizier gekoppelt. Öffne auf dem Computer deines ersten Offiziers einen Link aus + Einen Browser in Einstellungen → Geräte.`;
       case "es":
@@ -74672,6 +74696,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `جارٍ إقران هذا المتصفح…`;
+      case "cs":
+        return `Párování tohoto prohlížeče…`;
       case "de":
         return `Dieser Browser wird gekoppelt…`;
       case "es":
@@ -74705,6 +74731,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أُزيل هذا المتصفح من نائب القبطان. أقرنه مجددًا من + متصفح في الإعدادات ← الأجهزة.`;
+      case "cs":
+        return `Tento prohlížeč byl od vašeho prvního důstojníka odebrán. Spárujte ho znovu pomocí + Prohlížeč v Nastavení → Zařízení.`;
       case "de":
         return `Dieser Browser wurde von deinem ersten Offizier entfernt. Kopple ihn erneut mit + Einen Browser in Einstellungen → Geräte.`;
       case "es":
@@ -74738,6 +74766,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لم يُنشئ نائب القبطان هذا الرابط. أنشئ رابطًا جديدًا من + متصفح في الإعدادات ← الأجهزة.`;
+      case "cs":
+        return `Tento odkaz nevytvořil váš první důstojník. Vytvořte nový pomocí + Prohlížeč v Nastavení → Zařízení.`;
       case "de":
         return `Dieser Link stammt nicht von deinem ersten Offizier. Erstelle einen neuen mit + Einen Browser in Einstellungen → Geräte.`;
       case "es":
@@ -74771,6 +74801,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `استُخدم هذا الرابط من قبل. أنشئ رابطًا جديدًا من + متصفح في الإعدادات ← الأجهزة على حاسوب نائب القبطان.`;
+      case "cs":
+        return `Tento odkaz už byl použit. Vytvořte nový pomocí + Prohlížeč v Nastavení → Zařízení na počítači vašeho prvního důstojníka.`;
       case "de":
         return `Dieser Link wurde schon verwendet. Erstelle auf dem Computer deines ersten Offiziers mit + Einen Browser in Einstellungen → Geräte einen neuen.`;
       case "es":
@@ -74805,6 +74837,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `مقترن منذ ${date2}`;
+      case "cs":
+        return `Spárováno ${date2}`;
       case "de":
         return `Gekoppelt am ${date2}`;
       case "es":
@@ -74838,6 +74872,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `على هذا الحاسوب، افتح هذا الرابط في متصفح. يعمل مرة واحدة.`;
+      case "cs":
+        return `Na tomto počítači otevřete tento odkaz v prohlížeči. Funguje jen jednou.`;
       case "de":
         return `Öffne diesen Link auf diesem Computer in einem Browser. Er funktioniert einmal.`;
       case "es":
@@ -74871,6 +74907,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `إقران متصفح`;
+      case "cs":
+        return `Spárovat prohlížeč`;
       case "de":
         return `Einen Browser koppeln`;
       case "es":
@@ -74904,6 +74942,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `على جهاز آخر في شبكة Tailscale الخاصة بك، امسح الرمز أو افتح هذا الرابط.`;
+      case "cs":
+        return `Na jiném zařízení ve vaší síti Tailscale naskenujte kód nebo otevřete tento odkaz.`;
       case "de":
         return `Scanne auf einem anderen Gerät in deinem Tailscale-Netzwerk den Code oder öffne diesen Link.`;
       case "es":
@@ -74937,6 +74977,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يشغل برنامج آخر على هذا الحاسوب المنفذ الذي يفتح عنده المتصفح نائب القبطان، لذا لا يوجد رابط لهذا الحاسوب. أغلق ذلك البرنامج، ثم أنشئ رابطًا جديدًا.`;
+      case "cs":
+        return `Port, na kterém prohlížeč otevírá vašeho prvního důstojníka, drží na tomto počítači jiný program, takže tento počítač nemá žádný odkaz. Ukončete ten program a vytvořte nový odkaz.`;
       case "de":
         return `Ein anderes Programm auf diesem Computer belegt den Port, über den ein Browser deinen ersten Offizier öffnet, deshalb gibt es keinen Link für diesen Computer. Beende das Programm und erstelle dann einen neuen Link.`;
       case "es":
@@ -74970,6 +75012,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `إزالة`;
+      case "cs":
+        return `Odebrat`;
       case "de":
         return `Entfernen`;
       case "es":
@@ -75003,6 +75047,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تعذّر على Infinitary إزالة ذلك المتصفح. حاول مرة أخرى.`;
+      case "cs":
+        return `Aplikace Infinitary nedokázala ten prohlížeč odebrat. Zkuste to znovu.`;
       case "de":
         return `Infinitary konnte diesen Browser nicht entfernen. Versuch es noch einmal.`;
       case "es":
@@ -75037,6 +75083,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `إزالة ${browser}`;
+      case "cs":
+        return `Odebrat ${browser}`;
       case "de":
         return `${browser} entfernen`;
       case "es":
@@ -75071,6 +75119,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لفتحه من جهاز آخر، يحصل هذا الحاسوب من Tailscale على شهادة HTTPS للاسم ${name}.`;
+      case "cs":
+        return `Aby šel otevřít z jiného zařízení, získá tento počítač od Tailscale certifikát HTTPS pro jméno ${name}.`;
       case "de":
         return `Damit er sich von einem anderen Gerät aus öffnen lässt, holt dieser Computer bei Tailscale ein HTTPS-Zertifikat für ${name}.`;
       case "es":
@@ -75105,6 +75155,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لم يمنح Tailscale أي شهادة للاسم ${name}.`;
+      case "cs":
+        return `Tailscale nevydal žádný certifikát pro jméno ${name}.`;
       case "de":
         return `Tailscale hat kein Zertifikat für ${name} ausgestellt.`;
       case "es":
@@ -75139,6 +75191,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `جارٍ الحصول على الشهادة للاسم ${name}…`;
+      case "cs":
+        return `Získávání certifikátu pro jméno ${name}…`;
       case "de":
         return `Zertifikat für ${name} wird abgerufen…`;
       case "es":
@@ -75172,6 +75226,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `الحصول على الشهادة`;
+      case "cs":
+        return `Získat certifikát`;
       case "de":
         return `Zertifikat abrufen`;
       case "es":
@@ -75205,6 +75261,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يعمل Tailscale على هذا الحاسوب، لكن شبكة Tailscale الخاصة بك ليس فيها شهادات HTTPS. فعّل MagicDNS وHTTPS في إعدادات DNS في Tailscale لفتحه من جهاز آخر.`;
+      case "cs":
+        return `Na tomto počítači běží Tailscale, ale vaše síť Tailscale nemá certifikáty HTTPS. Aby šel otevřít z jiného zařízení, zapněte MagicDNS a HTTPS v nastavení DNS služby Tailscale.`;
       case "de":
         return `Tailscale läuft auf diesem Computer, aber dein Tailscale-Netzwerk hat keine HTTPS-Zertifikate. Schalte MagicDNS und HTTPS in den DNS-Einstellungen von Tailscale ein, um ihn von einem anderen Gerät aus zu öffnen.`;
       case "es":
@@ -75238,6 +75296,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لفتحه من جهاز آخر، شغّل تطبيق Tailscale على هذا الحاسوب وفعّل شهادات HTTPS في إعدادات DNS في Tailscale.`;
+      case "cs":
+        return `Aby šel otevřít z jiného zařízení, spusťte na tomto počítači aplikaci Tailscale a zapněte certifikáty HTTPS v nastavení DNS služby Tailscale.`;
       case "de":
         return `Um ihn von einem anderen Gerät aus zu öffnen, starte die Tailscale-App auf diesem Computer und schalte HTTPS-Zertifikate in den DNS-Einstellungen von Tailscale ein.`;
       case "es":
@@ -75271,6 +75331,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `فتح إعدادات DNS في Tailscale`;
+      case "cs":
+        return `Otevřít nastavení DNS služby Tailscale`;
       case "de":
         return `Tailscale-DNS-Einstellungen öffnen`;
       case "es":
@@ -75305,6 +75367,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `سيظهر الاسم ${name} في سجلات الشهادات العامة التي يستطيع أي شخص قراءتها.`;
+      case "cs":
+        return `Jméno ${name} se objeví ve veřejných protokolech certifikátů, které si může přečíst kdokoli.`;
       case "de":
         return `Der Name ${name} erscheint in öffentlichen Zertifikatsprotokollen, die jeder lesen kann.`;
       case "es":
@@ -75338,6 +75402,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `المحاولة مجددًا`;
+      case "cs":
+        return `Zkusit znovu`;
       case "de":
         return `Erneut versuchen`;
       case "es":
@@ -75371,6 +75437,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `المتصفحات`;
+      case "cs":
+        return `Prohlížeče`;
       case "de":
         return `Browser`;
       case "es":
@@ -75404,6 +75472,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا يوجد متصفح مقترن بعد.`;
+      case "cs":
+        return `Zatím není spárovaný žádný prohlížeč.`;
       case "de":
         return `Noch ist kein Browser gekoppelt.`;
       case "es":
@@ -75437,6 +75507,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يفتح المتصفح الذي تقرنه نائب القبطان كما تفعل هذه النافذة: على هذا الحاسوب، أو على جهاز آخر في شبكة Tailscale الخاصة بك.`;
+      case "cs":
+        return `Spárovaný prohlížeč otevře vašeho prvního důstojníka stejně jako toto okno: na tomto počítači nebo na jiném zařízení ve vaší síti Tailscale.`;
       case "de":
         return `Ein Browser, den du koppelst, öffnet deinen ersten Offizier so wie dieses Fenster: auf diesem Computer oder auf einem anderen Gerät in deinem Tailscale-Netzwerk.`;
       case "es":
