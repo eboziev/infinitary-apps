@@ -16,3 +16,5 @@ export type SealState = z.infer<typeof sealStateSchema>;
 export function canReplaceSeal(state: SealState | undefined): boolean {
   return state === "recover" || state === "no-copy";
 }
+
+// proof
