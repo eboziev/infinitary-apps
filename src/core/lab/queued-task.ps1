@@ -57,87 +57,101 @@ function Remove($name) { Ask @('/End', '/TN', $name) | Out-Null; Ask @('/Delete'
 Say 'machine' ([ordered]@{ os = (Get-CimInstance Win32_OperatingSystem).Caption; build = [System.Environment]::OSVersion.Version.ToString(); me = $me; session = (Get-Process -Id $PID).SessionId; sessions = (query session 2>&1 | Out-String).Trim(); battery = @(Get-CimInstance Win32_Battery).Count })
 Say 'quota settings' ((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Configuration' -ErrorAction SilentlyContinue | Select-Object Tasks* | ConvertTo-Json -Compress))
 
-# 1. A control: the work's own start code, with nothing in the way.
-Say 'control: set up' (App 'set-up')
-Say 'control: task' (StateOf $label)
-Say 'control: state' (App 'state')
-Remove $label
-Remove-Item -Recurse -Force "$lab\work" -ErrorAction SilentlyContinue
-Start-Sleep 3
-
-# 2. One ordinary task that starts another run each time it is asked and never ends any.
-$from = Get-Date
-Say 'filler registered' (Register 'filler' (Xml 'C:\Windows\System32\ping.exe' '-n 6000 127.0.0.1' 'Parallel'))
-foreach ($n in 1..60) {
-  $asked = Ask @('/Run', '/TN', 'filler')
-  Start-Sleep -Milliseconds 400
-  if ($n -in 1, 45, 48, 49, 50, 51, 52, 55, 60) {
-    $t = $root.GetTask('filler'); $all = @($t.GetInstances(0))
-    Say "filler asked $n times" ([ordered]@{ runExit = $asked.exit; taskState = $names[[int]$t.State]; instances = $all.Count; running = @($all | Where-Object { $_.State -eq 4 }).Count; queued = @($all | Where-Object { $_.State -eq 2 }).Count; pings = @(Get-Process ping -ErrorAction SilentlyContinue).Count })
-  }
+# The person's hand on the mouse, so Windows never finds this machine idle.
+Add-Type -Namespace Lab -Name Mouse -MemberDefinition '[DllImport("user32.dll")] public static extern void mouse_event(int f, int x, int y, int d, int e);'
+function Rest($seconds) {
+  $end = (Get-Date).AddSeconds($seconds)
+  while ((Get-Date) -lt $end) { [Lab.Mouse]::mouse_event(1, 2, 0, 0, 0); [Lab.Mouse]::mouse_event(1, -2, 0, 0, 0); Start-Sleep 2 }
 }
+function Until($from, $seconds) { $left = $seconds - ((Get-Date) - $from).TotalSeconds; if ($left -gt 0) { Rest $left } }
+function Runs { if (Test-Path "$lab\work-runs.txt") { @(Get-Content "$lab\work-runs.txt") } else { @() } }
 
-# 3. A plain task, a plain task with the highest privileges, and the work's own start, meanwhile.
-Say 'plain registered' (Register 'plain' (Xml 'C:\Windows\System32\cmd.exe' "/c echo ran&gt;&quot;$lab\plain.txt&quot;" 'IgnoreNew'))
-Say 'plain asked to run' (Ask @('/Run', '/TN', 'plain'))
-$high = (Xml 'C:\Windows\System32\cmd.exe' "/c echo ran&gt;&quot;$lab\highest.txt&quot;" 'IgnoreNew').Replace('LeastPrivilege', 'HighestAvailable')
-Say 'highest registered' (Register 'highest' $high)
-Say 'highest asked to run' (Ask @('/Run', '/TN', 'highest'))
-$workFrom = Get-Date
-Say 'queued: set up' (App 'set-up')
-Say 'queued: task' (StateOf $label)
-Say 'queued: schtasks query' (Ask @('/Query', '/TN', $label))
-Say 'queued: schtasks query exit alone' (Ask @('/Query', '/TN', $label, '/FO', 'CSV', '/NH'))
-Say 'plain' ([ordered]@{ task = (StateOf 'plain'); ran = (Test-Path "$lab\plain.txt") })
-Say 'highest' ([ordered]@{ task = (StateOf 'highest'); ran = (Test-Path "$lab\highest.txt") })
-while (((Get-Date) - $workFrom).TotalSeconds -lt 60) { Start-Sleep 1 }
-Say 'queued, 1 minute: state' (App 'state')
-Say 'queued, 1 minute: task' (StateOf $label)
-Say 'queued: set up again' (App 'set-up')
-Say 'queued: task after set up again' (StateOf $label)
-Say 'queued: restart' (App 'restart')
-while (((Get-Date) - $workFrom).TotalSeconds -lt 600) { Start-Sleep 1 }
-Say 'queued, 10 minutes: state' (App 'state')
-Say 'queued, 10 minutes: task' (StateOf $label)
-Say 'plain, 10 minutes' ([ordered]@{ task = (StateOf 'plain'); ran = (Test-Path "$lab\plain.txt") })
-Say 'the work task events while queued' (Ids $label $workFrom)
-Say 'the plain task events while queued' (Ids 'plain' $from)
-Say 'event kinds since the filler began' (Get-WinEvent -FilterHashtable @{ LogName = $log; StartTime = $from } -ErrorAction SilentlyContinue | Group-Object Id | ForEach-Object { "$($_.Name) x$($_.Count)" })
+# 1. The work's own start code, on a task Windows accepts and keeps queued.
+$env:QUEUE_IT = '1'
+$from = Get-Date
+Say 'set up' (App 'set-up')
+Say 'task' (StateOf $label)
+Say 'schtasks query' (Ask @('/Query', '/TN', $label))
+Until $from 60
+Say '1 minute: state' (App 'state')
+Say '1 minute: task' (StateOf $label)
+Say 'set up again' (App 'set-up')
+Say 'task after set up again' (StateOf $label)
+Say 'restart' (App 'restart')
+Say 'task after restart' (StateOf $label)
+Until $from 600
+Say '10 minutes: state' (App 'state')
+Say '10 minutes: task' (StateOf $label)
+Say '10 minutes: runs that began' (Runs)
+Say 'events' (Ids $label $from)
 
-# 4. The filler goes: whether the work's task then starts by itself.
-$gone = Get-Date
+# 2. What does and does not get it going while the cause stays.
+Say 'ended' (Ask @('/End', '/TN', $label)); Say 'task after end' (StateOf $label)
+Say 'asked to run again' (Ask @('/Run', '/TN', $label)); Rest 10
+Say 'task after end and run' (StateOf $label)
+Say 'runs that began' (Runs)
+$direct = Get-Date
+Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = "`"$node`" `"$probe`" hold `"$lab\work`"" } | Select-Object ReturnValue, ProcessId | ConvertTo-Json -Compress | ForEach-Object { Say 'started outside the task' $_ }
+Rest 10
+Say 'app after the direct start' (App 'state')
+Say 'task after the direct start' (StateOf $label)
+Rest 70
+Say 'task a minute after the direct start' (StateOf $label)
+Say 'runs that began by then' (Runs)
+
+# 3. The cause goes: the same entry with the condition off, while the direct run holds the folder, then without it.
+$env:QUEUE_IT = ''
+$off = Get-Date
+[System.IO.File]::WriteAllText("$lab\work\$label.xml", [System.IO.File]::ReadAllText("$lab\work\$label.xml", [System.Text.Encoding]::Unicode).Replace('<RunOnlyIfIdle>true', '<RunOnlyIfIdle>false'), [System.Text.Encoding]::Unicode)
+Say 'registered with the condition off' (Ask @('/Create', '/TN', $label, '/XML', "$lab\work\$label.xml", '/F'))
+Rest 75
+Say 'runs that began with the condition off' (Runs)
+Say 'task with the condition off' (StateOf $label)
+Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force
+Rest 75
+Say 'a minute after the direct run ended' ([ordered]@{ task = (StateOf $label); app = (App 'state'); runs = (Runs) })
+Remove $label
+Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force
+Remove-Item -Recurse -Force "$lab\work" -ErrorAction SilentlyContinue
+
+# 4. States of the person's session, on the work's entry as the app writes it.
+function Try-State($what) {
+  $since = Get-Date
+  Say "${what}: set up" (App 'set-up')
+  Say "${what}: task" (StateOf $label)
+  Remove $label
+  Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force
+  Remove-Item -Recurse -Force "$lab\work" -ErrorAction SilentlyContinue
+}
+powercfg /setacvalueindex SCHEME_CURRENT SUB_ENERGYSAVER ESBATTTHRESHOLD 100
+powercfg /setacvalueindex SCHEME_CURRENT SUB_ENERGYSAVER ESPOLICY 1
+powercfg /setactive SCHEME_CURRENT
+Say 'energy saver asked for' ("exit $LASTEXITCODE")
+Try-State 'energy saver asked for'
+rundll32.exe user32.dll,LockWorkStation
+Start-Sleep 5
+Say 'locked: lock screen' (@(Get-Process LogonUI -ErrorAction SilentlyContinue).Count)
+Try-State 'locked'
+Say 'disconnect' ((& "$env:SystemRoot\System32\tsdiscon.exe" (Get-Process -Id $PID).SessionId /v 2>&1 | Out-String).Trim())
+Start-Sleep 5
+Say 'disconnect: sessions' (query session 2>&1 | Out-String).Trim()
+Try-State 'disconnected'
+
+# 5. Sixty runs of one plain task: how long a program takes to do anything, started by a task and started directly.
+$pings = Xml 'C:\Windows\System32\ping.exe' '-n 6000 127.0.0.1' 'Parallel'
+Register 'filler' $pings | Out-Null
+$count = 0
+foreach ($target in 0, 20, 40, 60) {
+  while ($count -lt $target) { Ask @('/Run', '/TN', 'filler') | Out-Null; $count++ }
+  Register 'plain' (Xml 'C:\Windows\System32\cmd.exe' "/c echo ran&gt;&quot;$lab\plain-$target.txt&quot;" 'IgnoreNew') | Out-Null
+  $asked = Get-Date
+  Ask @('/Run', '/TN', 'plain') | Out-Null
+  Start-Process cmd.exe -ArgumentList "/c echo ran>`"$lab\direct-$target.txt`"" -WindowStyle Hidden
+  foreach ($n in 1..60) { if ((Test-Path "$lab\plain-$target.txt") -and (Test-Path "$lab\direct-$target.txt")) { break }; Start-Sleep -Milliseconds 500 }
+  Say "with $target runs going" ([ordered]@{ byTask = (Test-Path "$lab\plain-$target.txt"); directly = (Test-Path "$lab\direct-$target.txt"); waitedSeconds = [math]::Round(((Get-Date) - $asked).TotalSeconds, 1); task = (StateOf 'plain'); cpu = (Get-CimInstance Win32_Processor | Measure-Object LoadPercentage -Average).Average; freeMemoryMB = [int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1024) })
+  Remove 'plain'
+}
 Remove 'filler'
 Get-Process ping -ErrorAction SilentlyContinue | Stop-Process -Force
-foreach ($n in 1..90) { if ($root.GetTask($label).State -eq 4) { break }; Start-Sleep 1 }
-Say 'after the filler went' ([ordered]@{ seconds = [int]((Get-Date) - $gone).TotalSeconds; task = (StateOf $label); app = (App 'state'); events = (Ids $label $gone) })
-Remove $label; Remove 'plain'; Remove 'highest'
-Remove-Item -Recurse -Force "$lab\work" -ErrorAction SilentlyContinue
-
-# 5. Conditions the work's task does not set, on a plain task.
-foreach ($case in @(
-    @{ name = 'only-when-idle'; extra = '<RunOnlyIfIdle>true</RunOnlyIfIdle><IdleSettings><Duration>PT10M</Duration><WaitTimeout>PT1H</WaitTimeout></IdleSettings>' },
-    @{ name = 'no-network-condition-met'; extra = '<RunOnlyIfNetworkAvailable>true</RunOnlyIfNetworkAvailable>' })) {
-  $since = Get-Date
-  Register $case.name (Xml 'C:\Windows\System32\cmd.exe' '/c exit 0' 'IgnoreNew' $case.extra) | Out-Null
-  $ran = Ask @('/Run', '/TN', $case.name)
-  Start-Sleep 5
-  Say $case.name ([ordered]@{ run = $ran; task = (StateOf $case.name); events = (Ids $case.name $since) })
-  Remove $case.name
-}
-
-# 6. Energy saver, where this machine lets it be turned on.
-Say 'energy saver settings' (powercfg /qh SCHEME_CURRENT SUB_ENERGYSAVER 2>&1 | Out-String).Trim()
-
-# 7. The person's session disconnected, as after Remote Desktop closes: last, since the job sits in it.
-if ((Get-Process -Id $PID).SessionId -ne 0) {
-  $since = Get-Date
-  tsdiscon (Get-Process -Id $PID).SessionId 2>&1 | Out-Null
-  Start-Sleep 5
-  Say 'disconnected: sessions' (query session 2>&1 | Out-String).Trim()
-  Say 'disconnected: set up' (App 'set-up')
-  Say 'disconnected: task' (StateOf $label)
-  Say 'disconnected: events' (Ids $label $since)
-  Remove $label
-}
 Get-WinEvent -FilterHashtable @{ LogName = $log; StartTime = $from } -ErrorAction SilentlyContinue | Sort-Object TimeCreated | ForEach-Object { "$($_.TimeCreated.ToString('HH:mm:ss')) $($_.Id) $(($_.Message -split "`n")[0].Trim())" } | Out-File "$ev\events.txt"
 exit 0
