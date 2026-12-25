@@ -1795,3 +1795,5 @@ export const SECRET_ASK_CARD_WORDS = {
     return m.secretsAskEnded();
   },
 };
+
+// proof: main moved
