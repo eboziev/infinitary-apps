@@ -1054,6 +1054,7 @@ async function buildServices(
     tasks,
     ticker,
     listingsUrl: standIns.listingsUrl,
+    addedChanged: () => emit("inf:settings:added:changed", {}),
   });
   startTimings.mark("crew-plugins");
   const { projectContributions, projectSetups, projectChanges, teamQueueLeft } = startHomeProjects({
