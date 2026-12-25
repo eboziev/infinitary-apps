@@ -181,9 +181,23 @@ That is more than GitHub's free 10 GB, where main's entries would evict each oth
 Another branch or a pull request restores only its own entries and main's, so what it saves helps only its own later runs: Gradle's cache, Robolectric's framework, the Tailscale library and the Linux check images are saved only on main ("The Android check on request"; `docs/linux-packages.md`, "The images").
 An entry saved where main's is missing, such as the SDK packages a journeys request fills or `setup-go`'s module cache, stays with that branch or pull request.
 
+## Checks that run for their own files
+
+Linux Secrets (`linux-secrets.yml`), the shared card page (`share-page.yml`) and the docs site (`docs-site.yml`) each keep one list of their files, the workflow's `on.pull_request.paths`.
+A pull request starts each by GitHub's own filter on that list.
+A pushed branch starts them through `ci.yml`:
+its `journeys-list` job compares the branch's own changes,
+from the change's base (`.github/actions/change-base`),
+with each list (`scripts/own-files-checks.ts`) and calls the matching workflow.
+GitHub's filter on a push compares it with the branch's last push, so after a rebase it would count every file main brought in.
+A check whose files were not matched shows as skipped, under its caller's name such as `Branch push · Docs site`.
+A change, list or diff that cannot be read starts the check.
+The script reads each list without a YAML library, so keep a list a plain block of paths under `pull_request:`, with no `!` exclusion or anchor.
+A newer push ends the older run.
+
 ## Linux Secrets after a restart
 
-The Linux Secrets workflow (`linux-secrets.yml`) runs on pushes to work branches and pull requests that change its custody, recovery or probe files.
+The Linux Secrets workflow (`linux-secrets.yml`) runs on pushes to work branches and pull requests that change its custody, recovery or probe files ("Checks that run for their own files").
 Three GitHub-hosted Ubuntu runners start fresh QEMU guests from the distribution’s checked cloud image: Ubuntu 24.04 (noble), Debian 13 (trixie) and Ubuntu 26.04 (resolute).
 `scripts/linux-secrets/vm.sh` gives only the disposable Ubuntu 24.04 guest account access through `tss`.
 The guest program bundles the Linux adapters, protected owner and Settings controller, using the guest’s own systemd, GNOME Keyring and a fresh session bus.
