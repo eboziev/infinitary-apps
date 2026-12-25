@@ -79,6 +79,7 @@ import {
 } from "./packs";
 import {
   ARRIVING_FILES,
+  firstMateLivesIn,
   HOME_ARRIVING_DIR,
   hashFile,
   landingOf,
@@ -1068,7 +1069,7 @@ export class IncomingHomeMove {
       freeBytes: freeAt(homeData, free),
       ...(oneDisk(arrivingDir, homeData) ? {} : { holdingFreeBytes: freeAt(arrivingDir, free) }),
       addresses: this.options.addresses().slice(0, 9),
-      ownRecord: existsSync(join(homeData, "firstmate.db")),
+      ownRecord: firstMateLivesIn(homeData),
       firstMateRunning: await this.firstMateRunning(),
       background: this.options.background,
       secrets: { lock: this.options.lock !== undefined, own: keepsSecrets(homeData) },

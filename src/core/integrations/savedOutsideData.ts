@@ -5,7 +5,12 @@ import {
   type OutsideDataDeleted,
   outsideDataDeletedNote,
 } from "@shared/savedOutsideData";
-import { type AppPaths, crewmateSessionsDir, crewmateTempDir } from "../paths";
+import {
+  type AppPaths,
+  crewmateSessionsDir,
+  crewmateTempDir,
+  firstmateConversationDirs,
+} from "../paths";
 import {
   type LegacyCalls,
   type Scrubbed,
@@ -408,14 +413,10 @@ export class SavedOutsideData {
   }
 
   private firstmateFiles(claude: ClaudeFiles): string[] {
-    const { firstmateSessionsDir, firstmateClaudeDir, supervisionSessionsDir } = this.options.paths;
-    const files = [
-      ...textFilesUnder(firstmateSessionsDir),
-      ...textFilesUnder(firstmateClaudeDir),
-      ...textFilesUnder(supervisionSessionsDir),
-    ];
+    const { paths } = this.options;
+    const files = firstmateConversationDirs(paths).flatMap((folder) => textFilesUnder(folder));
     const ids = new Set([
-      ...sessionIdsIn(firstmateClaudeDir),
+      ...sessionIdsIn(paths.firstmateClaudeDir),
       ...this.options.firstmateClaudeSessions(),
     ]);
     for (const id of ids) files.push(...claude.filesOf(id));
