@@ -378,7 +378,7 @@ class PhoneSettings(
         val id = listOf(JsonPrimitive(press.id))
         when (press.kind) {
             "update" -> {
-                val went = home.ask(PhoneRequest.`addedUpdate`, id).jsonObject["went"]?.jsonPrimitive?.content
+                val went: String? = null
                 if (went == "refused") _problem.value = press.refused
             }
             "turn-on" -> home.ask(PhoneRequest.`addedTurnOn`, id)
