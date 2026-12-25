@@ -1022,7 +1022,7 @@ export async function createServices(
   notifier.observe(supervisor.cards.ended.stack());
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
-  const { pluginInstaller, removePanel, removeRunbook } = await startHomePlugins({
+  const { pluginInstaller, listings, removePanel, removeRunbook } = await startHomePlugins({
     pluginRecords,
     runbooks,
     projectRunbooks,
@@ -1034,6 +1034,8 @@ export async function createServices(
     personal,
     preferences,
     tasks,
+    ticker,
+    listingsUrl: standIns.listingsUrl,
   });
   startTimings.mark("crew-plugins");
   const { projectContributions, projectSetups, projectChanges, teamQueueLeft } = startHomeProjects({
@@ -1588,6 +1590,7 @@ export async function createServices(
     personal,
     removePanel,
     removeRunbook,
+    listings,
     panelMounts,
     get browsers() {
       return readBrowsers();
