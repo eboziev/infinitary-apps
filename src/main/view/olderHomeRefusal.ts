@@ -111,13 +111,6 @@ export function refusedForOlderHome(
   // An older home has no such request, and would refuse it unnamed.
   if (channel === "inf:models:check" && !listsChange(homeChanges, MODEL_CHECK))
     throw new Error(m.viewModelCheckUpdateThere({ mac: homeName() }));
-  // An older home reads the check strictly, and would refuse its computer unnamed.
-  if (
-    channel === "inf:models:check" &&
-    typeof rawArgs[1] === "string" &&
-    !listsChange(homeChanges, MODEL_CHECK_ON_COMPUTERS)
-  )
-    throw new Error(m.viewModelCheckUpdateThere({ mac: homeName() }));
   // An older home drops `another` for a work computer's account, which would use the sign-in already there.
   if (
     channel === "inf:accounts:sign-in" &&
