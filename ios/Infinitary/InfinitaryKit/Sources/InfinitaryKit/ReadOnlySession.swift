@@ -1087,6 +1087,7 @@ import Observation
                         PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts, PhoneContract.endedCardDrafts, PhoneContract.broughtOverPicks, PhoneContract.reviewModelMenu, PhoneContract.settingsCurrent,
                         PhoneContract.choiceAttachments, PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown,
                         PhoneContract.removalNotice,
+                        PhoneContract.panelQuotaComputers,
                         PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.themeLooks, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
                         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
                         PhoneContract.integrationUseOn, PhoneContract.automationEventFact,
