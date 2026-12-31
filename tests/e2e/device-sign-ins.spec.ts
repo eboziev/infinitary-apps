@@ -12,6 +12,7 @@ import type { HostKeychain, HostKeychainQuery } from "../../src/core/host";
 import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { DEVICE_FORGE_WORDS } from "../../src/renderer/src/settings/deviceForgeWords";
 import type { ACTIONS } from "../../src/shared/actions";
+import { FACT_GAP } from "../../src/shared/factGap";
 import { SIGN_IN_KINDS } from "../../src/shared/forgeKinds";
 import {
   FORGE_CLI_WORDS,
@@ -501,13 +502,15 @@ test("a panel draws every computer's limits as Settings shows them, follows a ne
       await leaveSettings(page);
       return { meterThere, meterHome };
     });
-  expect(settings.meterThere).toMatch(new RegExp(`^session ${100 - CLAUDE_USED}% left · resets `));
-  expect(settings.meterHome).toBe(`weekly ${HOME_GROK.left}% left · ${HOME_GROK.resets}`);
-  await expect(there.getByText("Claude · Account 1", { exact: true })).toBeVisible();
+  expect(settings.meterThere).toMatch(
+    new RegExp(`^session ${100 - CLAUDE_USED}% left${FACT_GAP}resets `),
+  );
+  expect(settings.meterHome).toBe(`weekly ${HOME_GROK.left}% left${FACT_GAP}${HOME_GROK.resets}`);
+  await expect(there.getByText(`Claude${FACT_GAP}Account 1`, { exact: true })).toBeVisible();
   await expect(
     there.getByRole("img", { name: settings.meterThere ?? "", exact: true }),
   ).toBeVisible();
-  await expect(home.getByText("Grok · Crew", { exact: true })).toBeVisible();
+  await expect(home.getByText(`Grok${FACT_GAP}Crew`, { exact: true })).toBeVisible();
   await expect(
     home.getByRole("img", { name: settings.meterHome ?? "", exact: true }),
   ).toBeVisible();

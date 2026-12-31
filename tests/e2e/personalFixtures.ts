@@ -128,7 +128,7 @@ export default function Panel({ reads }: PanelProps) {
           ) : (
             reading.providers.map((row) => (
               <div key={row.provider + (row.accountLabel ?? "")} style={{ display: "grid" }}>
-                <span>{[row.label, row.accountLabel].filter(Boolean).join(" · ")}</span>
+                <span>{[row.label, row.accountLabel].filter(Boolean).join("\u2003")}</span>
                 {row.windows.map((window) => (
                   <QuotaMicroMeter
                     key={window.id}
