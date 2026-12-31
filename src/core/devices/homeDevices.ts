@@ -79,6 +79,8 @@ import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import { startCaptureWatch } from "../privacy/captureWatch";
 import { privacyLogHere, type TaskPlace } from "../privacy/privacyLog";
 import { startQuestionWatch } from "../privacy/questionWatch";
+import { type ComputerQuotas, startComputerQuotas } from "../quota/computerQuotas";
+import type { HomeReadings } from "../quota/homeQuotaReadings";
 import { restClock } from "../restClock";
 import { namedToKeepCopy } from "../standby/named";
 import type { StandIns } from "../standIns";
@@ -199,6 +201,8 @@ export type HomeDevices = {
   macQuestions: MacQuestions;
   /** Each computer that runs work signing in to its own subscriptions. */
   signIns: DeviceSignIns;
+  /** The home's allowance and each work computer's, as a panel reads them. */
+  computerQuotas: ComputerQuotas;
   /** A computer connected on an older Firstmate takes no new work: answered by Your devices. */
   takesNoWorkUntilUpdated: (deviceId: string) => boolean;
   /** The home follows that computer's update now (`Computers.updatingOf`): it reads updating. */
@@ -280,12 +284,10 @@ export async function startHomeDevices(options: {
   shellGroups: Pick<ShellGroups, "of">;
   emit: CoreEventSink;
   broadcastEvent: (event: FmEvent) => void;
-  /** The computers' sign-ins, or a computer's reach, were pushed (`DeviceSignInsOptions.pushed`). */
-  signInsPushed?: () => void;
   /** The ids this Mac's rail protects for a provider: a computer's Codex and Grok lists are judged by it. */
   protectedIds: DeviceSignInsOptions["protectedIds"];
-  /** What this Mac lays over what a computer said (`DeviceSignInsOptions.laid`). */
-  laid?: DeviceSignInsOptions["laid"];
+  /** The home's own allowance, listed beside each computer's, and what it lays over what one said. */
+  homeReadings: HomeReadings;
   /** The board's presentation refresh, set up with the crew. */
   scheduleWorkPresentation: () => void;
   /** Times the heavy-run line's and resource feed's timers for the freeze recorder (`PassSteps.run`). */
@@ -927,14 +929,21 @@ export async function startHomeDevices(options: {
     emit,
     broadcastEvent,
     changed: (deviceId) => onDeviceSignIns(deviceId),
-    ...(options.signInsPushed ? { pushed: options.signInsPushed } : {}),
+    pushed: () => computerQuotas.changed(),
     accountSignInEnded: (deviceId, accountId) => onAccountSignInEnded(deviceId, accountId),
     unanswered: (deviceId) => deviceSetup?.refresh(deviceId),
     protectedIds: options.protectedIds,
-    ...(options.laid ? { laid: options.laid } : {}),
+    laid: options.homeReadings.laid,
     reachOf,
     updatingOf: (deviceId) => computers?.updatingOf(deviceId) === true,
     restartingOf: (deviceId) => computers?.restartingOf(deviceId) === true,
+  });
+  const computerQuotas = startComputerQuotas({
+    ownName: () => devices.names.own() ?? options.ownName,
+    homeReadings: options.homeReadings,
+    devices,
+    deviceSignIns,
+    emit,
   });
   const scheduler: HomeDevices["scheduler"] = {
     isOn: (computerId) => switches.isOn(computerId),
@@ -993,6 +1002,7 @@ export async function startHomeDevices(options: {
     stopPhoneDoor,
     macQuestions,
     signIns: deviceSignIns,
+    computerQuotas,
     takesNoWorkUntilUpdated: (deviceId) => computers?.takesNoWorkUntilUpdated(deviceId) === true,
     updatingOf: (deviceId) => computers?.updatingOf(deviceId) === true,
     restartingOf: (deviceId) => computers?.restartingOf(deviceId) === true,
@@ -1263,6 +1273,7 @@ export function homeDeviceServices(
   | "devices"
   | "workDevices"
   | "deviceSignIns"
+  | "computerQuotas"
   | "computerResources"
   | "computerResourceFeed"
   | "computerLoads"
@@ -1285,6 +1296,7 @@ export function homeDeviceServices(
     devices: home.pairing,
     workDevices: home.work,
     deviceSignIns: home.signIns,
+    computerQuotas: home.computerQuotas,
     computerResources: home.computerResources,
     computerResourceFeed: home.computerResourceFeed,
     computerLoads: home.computerLoads,

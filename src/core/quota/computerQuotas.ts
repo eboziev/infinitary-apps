@@ -15,8 +15,7 @@ import { boundsNothing } from "@shared/quotaSignals";
 import type { DeviceSignIns } from "../devices/deviceSignIns";
 import type { HomeDevices } from "../devices/homeDevices";
 import type { CoreEventSink } from "../events";
-import type { AccountVault } from "../pi/accountVault";
-import type { HomeQuota } from "./homeQuota";
+import type { HomeReadings } from "./homeQuotaReadings";
 import { claudeAccountPlaces } from "./panelAccountLabels";
 
 type QuotaAccount = Pick<AccountView, "id" | "providerId" | "label" | "identity" | "organization">;
@@ -183,19 +182,20 @@ export class ComputerQuotas {
 
 export function startComputerQuotas({
   ownName,
-  vault,
-  homeQuota,
+  homeReadings,
   devices,
   deviceSignIns,
   emit,
 }: {
   ownName: () => string;
-  vault: Pick<AccountVault, "list" | "identitySync" | "organizationSync">;
-  homeQuota: Pick<HomeQuota, "quota">;
+  homeReadings: Pick<HomeReadings, "quota" | "follow"> & {
+    vault: Pick<HomeReadings["vault"], "list" | "identitySync" | "organizationSync">;
+  };
   devices: Pick<HomeDevices["pairing"], "list" | "subscribe">;
   deviceSignIns: Pick<DeviceSignIns, "view" | "read">;
   emit: CoreEventSink;
 }): ComputerQuotas {
+  const { vault, quota } = homeReadings;
   const quotas = new ComputerQuotas({
     compose: () => {
       const said = new Map(deviceSignIns.view().map((view) => [view.deviceId, view]));
@@ -212,7 +212,7 @@ export function startComputerQuotas({
               identity: vault.identitySync(account.id),
               organization: vault.organizationSync(account.id),
             })),
-            quota: homeQuota.quota.latest() ?? null,
+            quota: quota.latest() ?? null,
           },
         },
         // `computers.resources` gives the same ids and labels, but a label `computerQuotas` numbers
@@ -235,6 +235,7 @@ export function startComputerQuotas({
     ask: () => void deviceSignIns.read(),
     emit: (value) => emit("inf:quota:computers", value),
   });
+  homeReadings.follow(() => quotas.changed());
   // A rename moves a label with no reading behind it.
   devices.subscribe(() => quotas.changed());
   return quotas;

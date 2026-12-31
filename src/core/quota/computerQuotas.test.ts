@@ -7,12 +7,18 @@ import {
   type QuotaSnapshotView,
 } from "@shared/quota";
 import { describe, expect, it, vi } from "vitest";
+import { freshDatabase } from "../../../tests/helpers/database";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { ownAllowance } from "../accounts/ownAccounts";
+import { appPathsFor } from "../paths";
+import { AccountVault } from "../pi/accountVault";
 import {
   ComputerQuotas,
   computerQuotas,
   type QuotaComputer,
   startComputerQuotas,
 } from "./computerQuotas";
+import { startHomeQuotaReadings } from "./homeQuotaReadings";
 import { claudeAccountPlaces } from "./panelAccountLabels";
 import { parseClaudeUsage } from "./providers/claude";
 
@@ -458,12 +464,15 @@ describe("ComputerQuotas", () => {
     const ask = vi.fn(async () => []);
     const quotas = startComputerQuotas({
       ownName: () => "MacBook Pro",
-      vault: {
-        list: () => HOME as never,
-        identitySync: () => "sam@example.com",
-        organizationSync: () => "Builder's Studio",
+      homeReadings: {
+        vault: {
+          list: () => HOME as never,
+          identitySync: () => "sam@example.com",
+          organizationSync: () => "Builder's Studio",
+        },
+        quota: { latest: () => homeReading } as never,
+        follow: () => {},
       },
-      homeQuota: { quota: { latest: () => homeReading } as never },
       devices: {
         list: () => [{ id: "mini", name, ownName: "mini.local" }] as never,
         subscribe: ((listener: () => void) => {
@@ -488,5 +497,51 @@ describe("ComputerQuotas", () => {
     const [channel, value] = emit.mock.calls[0] ?? [];
     expect(channel).toBe("inf:quota:computers");
     expect(rowsOf(value)[1]).toEqual(["Workshop Mac", "missing"]);
+  });
+
+  // Issue #461: the value updates by itself, so the home's own new reading reaches a panel too.
+  it("pushes the home's own new reading, after the windows heard of it", async () => {
+    const paths = appPathsFor(scratchDir("computer-quotas-home-"));
+    const vault = AccountVault.create(paths, { backends: [], modelsForAccount: () => [] });
+    const served = { read: () => undefined, retryDeferred: async () => {} } as never;
+    const emit = vi.fn();
+    const { homeQuota, homeReadings } = startHomeQuotaReadings({
+      paths,
+      standIns: {} as never,
+      db: freshDatabase(),
+      placedWork: { observe: () => {} },
+      settings: { allowanceReaderOffers: () => [] } as never,
+      own: {
+        vault,
+        served,
+        allowance: ownAllowance(
+          { vault, served, readAccount: async () => {} },
+          {} as never,
+          Date.now,
+        ),
+        antigravity: { connect: () => {} },
+      } as never,
+      auth: { catalogModels: () => [] } as never,
+      ticker: { now: Date.now },
+      step: (_name, run) => run(),
+      emit,
+      onRefreshed: () => {},
+      copies: () => [],
+      computers: () => [],
+    });
+    const quotas = startComputerQuotas({
+      ownName: () => "MacBook Pro",
+      homeReadings,
+      devices: { list: () => [], subscribe: () => () => {} },
+      deviceSignIns: { view: () => [], read: () => [] },
+      emit,
+    });
+    expect(rowsOf(quotas.read())).toEqual([["MacBook Pro", "missing"]]);
+    await homeQuota.quota.refresh("startup");
+    expect(emit.mock.calls.map(([channel]) => channel)).toEqual([
+      "inf:quota",
+      "inf:quota:computers",
+    ]);
+    expect(rowsOf(emit.mock.calls[1]?.[1])).toEqual([["MacBook Pro", []]]);
   });
 });
