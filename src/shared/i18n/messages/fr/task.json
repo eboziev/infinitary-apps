@@ -138,6 +138,7 @@
   "taskFilesNone": "Aucune carte de cette tâche ne contient encore de fichier, d'image, d'enregistrement ou d'extrait sonore.",
   "taskFilesOpenPicture": "Ouvrir l'image : {alt}",
   "taskFilesPlayRecording": "Lire l'enregistrement : {caption}",
+  "taskFolderGone": "{task} ne peut pas continuer : son dossier manque sur l’ordinateur où vit votre second. Rien n’a été envoyé ni démarré. Pour refaire le travail, écartez la tâche et appuyez sur « Redémarrer ».",
   "taskGroupBacklog": "Réserve",
   "taskGroupLanded": "Terminées, 7 j",
   "taskGroupPutOffByYou": "Reporté par vous",
@@ -286,6 +287,7 @@
   "taskStartAnywayMemory": "{computer} a peu de mémoire libre. Démarrer cette tâche peut ralentir l’ordinateur.",
   "taskStartAnywayProcessor": "{computer} est occupé par d’autres travaux. Démarrer cette tâche peut ralentir l’ordinateur.",
   "taskStartAnywayWarning": "{computer} manque de mémoire. Démarrer cette tâche peut ralentir l’ordinateur.",
+  "taskStartWaitsBudget": "{task} attend le budget {provider} de {budget} sur {name}, qui se réinitialise à {time}. Elle démarre d’elle-même dès qu’il est réinitialisé, et ne s’exécute jamais sur {here} à la place.",
   "taskStartWaitsTag": "Impossible de démarrer {task} pour l’instant : elle démarre dès qu’un des tags de son projet contient tout le travail fusionné qu’elle attend.",
   "taskStartWithFirstmate": "{task} est déjà chez votre second : il fait le travail avec ses propres outils, donc aucun membre d’équipage ne la démarre.",
   "taskStatusAnswerReady": "Réponse prête",
@@ -380,6 +382,7 @@
   "taskWaitBackgroundRunningSince": "Travail en arrière-plan, en cours depuis {time}",
   "taskWaitBackgroundWork": "Travail en arrière-plan",
   "taskWaitBacklog": "En attente de Démarrer",
+  "taskWaitBudget": "Budget {provider} de {budget}",
   "taskWaitChainUntil": "Attend {on}. {end} attend jusqu’à {time}",
   "taskWaitChainUpdate": "Attend {on}. {end} attend une mise à jour de l’app",
   "taskWaitChainVia": "Attend {on}, qui attend {end}",
@@ -405,5 +408,6 @@
   "taskWaitOnUntil": "Attend {on}, qui attend jusqu’à {time}",
   "taskWaitOnUpdate": "Attend {on}, qui attend une mise à jour de l’app",
   "taskWaitScheduledContinuation": "Reprise planifiée",
-  "taskWaitScheduledStart": "Démarrage planifié"
+  "taskWaitScheduledStart": "Démarrage planifié",
+  "taskWaitsBudgetThere": "{task} attend le budget {provider} de {budget} sur {name}, qui se réinitialise à {time}."
 }

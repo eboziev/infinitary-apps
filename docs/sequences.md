@@ -123,10 +123,11 @@ The host judges nothing: no dispatch rule reads a row's children.
   A live part filed or moved under a container the host closed opens it again; when a live part already waits on that container, the filing or move is refused as a circular wait and the container stays closed.
 - The basis section names the branch the basis task's working copy has checked out, or the kept ref its unlanded work was saved on, and quotes the thread under its card (`renderBasisSection`, `src/core/orchestrator/intentBrief.ts`) - a branch or kept ref only for a basis that delivers a change: a plan or reproduce step is an answer task whose scratch copy holds nothing of its answer, so the brief carries the answer itself - report, card, thread and the captain's choice.
 - The card goes as a file, never pasted into the brief: at the mint the host saves its body whole - script, style and picture paths included, never cut - to the new task's own `crewmates/<taskId>/source-cards/<key>.html` (`CrewBrief.withCardFile` in `crewBrief.ts`), and the section names that file beside the picture files.
-  The choice, the submitted answers and the thread stay words in the brief.
+  The choice, the submitted answers and the thread stay words in the brief; answers no going-on choice submitted come only as what the captain changed (`docs/card-evidence.md`).
   A discovered-from origin's card goes the same way; a card that cannot be saved rides in the brief whole.
 - The card the basis section carries is the one its own crewmate answered with,
-  never a merge decision while another card exists,
+  never a merge decision,
+  a browser hand-off or an ask to send a write (`asksSideStep`) while another card exists,
   and never a first mate or host card filed under the task (`CardStore.answersForTask`).
   An answer task stays open while another of its cards asks,
   so several of its cards can each have answered it:
@@ -179,6 +180,13 @@ with the plan as its basis;
 "An approved plan's chain",
 says how its Start files a plan's declared parts.
 
+Once the plan is answered,
+the record of a task built on it opens that card again from its Builds on row,
+except where the plan is also its parent,
+which Part of names (`docs/task-record.md`,
+"The Info tab").
+On a separate build an earlier version filed, that is where the plan is read before Start.
+
 ## A bug that reproduces
 
 The reproduce step is an answer step (a real classifier sorts it `reproduce`): it puts the failing check in its report and opens it with `reproduced: yes` or `reproduced: no`.
@@ -207,8 +215,11 @@ and Approve and build there starts the work),
 an ask for a prototype (the scripted first mate reads the Common workflows guide through `firstmate.guide`,
 then one read-only plan step carrying its plan line,
 its preview's staged setting submitted by Approve and build,
-and a builder whose brief carries the card file,
-the choice and the setting),
+a builder whose brief carries the card file,
+the choice and the setting,
+and its record's Builds on row,
+which opens the plan as a past card a message then names,
+Esc returning to the record),
 a clear,
 small ask (one running implement task and nothing else filed,
 no parent),

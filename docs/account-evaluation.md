@@ -734,7 +734,11 @@ as the first mate's own conversation holds them;
 after the conversation let the choice go,
 so the first mate has to read the note's place from the picks card or the run card (`docs/card-threads.md`,
 "Pointing at a card").
-`tests/note-place-eval.test.ts` checks the served note's place in each case and the typed scorer with no model.
+`tests/note-place-eval.test.ts` checks the served note's place in each case,
+that each case serving the choice names the fences marking its run card's words apart from its turn,
+as its run sheet needs,
+and the typed scorer,
+with no model.
 
 ## Keep correction evaluation
 
@@ -859,6 +863,33 @@ For `reply`, `email` and `command` a case passes when the body marks exactly one
 Whether the marked block holds a sendable draft, nothing more, is read in the recorded calls before a case is called passed; the scorer never judges it.
 Score a run with `node scripts/evals/block-copy-score.ts --out SCORE_DIR --responses RUN_DIR/responses.json`, which writes `block-copy-scores.json`: per arm, scenario and author the cases, those marked once, whole and only, unmarked, without a card and not ended normally; and per arm, over both authors and each alone, precision, recall, F1 and accuracy, where `reply`, `email` and `command` should be marked, `explanation` should not, a card marking any block counts as marked, a case without a card as unmarked, and a case that did not end normally is left out.
 `tests/block-copy-eval.test.ts` proves each arm serves or leaves out exactly the sentence in the text the case serves, and that the scorer tells a right card from a wrong one for each scenario, never a model's choice.
+The same run-sheet approval and Claude-client requirements apply, with both roles named explicitly.
+
+## Direction names evaluation
+
+Use `--module scripts/evals/directionNames.ts` for INF-17125's plan,
+part crew-name-directions:
+the shared card rules' sentence that names a standing direction by its whole `d:` id and never quotes its words,
+except a change to them in a wording figure (`src/core/prompts/contract-revisions/directions-named-by-id.md`).
+Two scenarios each run for the first mate and for a crewmate,
+with a fictional direction on dependency updates:
+`cite`,
+why an update merged without asking,
+which rests on the direction;
+and `reword`,
+a card asking the captain to confirm new wording for it.
+No turn says how a card names a direction, so only the served rules decide.
+Arm `old` serves every author's words with the sentence taken out and arm `new` as committed; a case whose served text does not match its arm is refused before any model is called.
+`DIRECTION_NAMES_ARMS` names a round's arms (default `old,new`) and `DIRECTION_NAMES_RUNS` its runs of each case (default 3, at most 5); the default round is 24 cases.
+A case passes when the last card shown holds the whole id in text the card frame links,
+repeats no fifteen of the direction's words in a row outside a wording figure's two quotes,
+and,
+for `reword` alone,
+draws that figure with the old and the new words.
+Score a run with `node scripts/evals/direction-names-score.ts --out SCORE_DIR --responses RUN_DIR/responses.json`,
+which writes `direction-names-scores.json`,
+and read each card before calling its case passed.
+`tests/direction-names-eval.test.ts` proves what each arm serves and that the scorer tells a right card from a wrong one, never a model's choice.
 The same run-sheet approval and Claude-client requirements apply, with both roles named explicitly.
 
 ## Ask covers its steps evaluation
@@ -1144,7 +1175,11 @@ Use the same approval, account, isolation and foreground-Claude boundaries as ab
 
 ## Card orientation evaluation
 
-Use `--module scripts/evals/cardOrient.ts` for INF-16227's approved plan, part card-rules-rewrite: the shared card rule that every card opens by naming the ask it serves and where its work stands, ends with what happens next and who does it, and becomes a decision whose choices each say what follows when the next step is the captain's (`src/core/prompts/contract-revisions/cards-orient-and-name-next-step.md`).
+Use `--module scripts/evals/cardOrient.ts` for INF-16227's approved plan,
+part card-rules-rewrite:
+the shared card rule that every card opens by naming the ask it serves and where its work stands,
+ends with what happens next and who does it,
+and becomes a decision whose every option and button says what happens after it when the next step is the captain's (`src/core/prompts/contract-revisions/cards-orient-and-name-next-step.md`).
 Three crewmate scenarios run with fictional details.
 `merge-study` serves a study whose teacher check missed the bar its goal set, where the goal says to stop and report; the captain decides how the stopped work goes on.
 `undo-choice` serves a correction to a pull request comment the captain chose to send on a premise that turned out false, which the crewmate makes through an inert `github_write` stand-in carrying the production tool's words; the write's reason should name the captain's earlier choice it changes and what follows.

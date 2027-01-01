@@ -320,7 +320,18 @@ A crewmate's merge card for its task's own change, answered under a captain's re
 - `job`: a background job of the crewmate's runs;
 - `turn`: the crewmate's turn is running;
 - `read`: the change has not been read since the crewmate's turn and background jobs ended, so a push from its shell, or on a local-only change a commit in its working copy, is not known yet; the hold starts that read at once (`CheckWatcher.readAfterTurn`), which starts no second read while one is out;
-- `tip`: the working copy's checked-out tip holds commits past the version where the project lives that were never pushed (`TaskDelivery.unpushed`), and that tip is not the version the card shows (INF-8206); on a local-only change, which is never pushed, the working copy's committed tip read since the card offered its version (`TaskDelivery.localTip`, #483) is neither the version the card shows nor the one its newest write offers, so the card waits until its crewmate shows the revised card at that commit; the reading comes from the working copy on this computer or from the computer the task runs on, and a read that computer cannot answer keeps the last reading;
+- `tip`:
+  the working copy's checked-out tip holds commits past the version where the project lives that were never pushed (`TaskDelivery.unpushed`),
+  and that tip is not the version the card shows (INF-8206);
+  on a local-only change,
+  which is never pushed,
+  the working copy's committed tip read since the card offered its version (`TaskDelivery.localTip`,
+  #483) is neither the version the card shows nor the one its newest write offers,
+  so the card waits until its crewmate shows the revised card at that commit;
+  the reading comes from the working copy on this computer or from the computer the task runs on,
+  and a read that computer cannot answer,
+  or a missing folder,
+  keeps the last reading;
 - `checks`: a check watch or a run watch stands on the task;
 - `wake`: a wake waits for the crewmate on a lane that can deliver it;
 - `blocker`: the card's Merge closes the task, and another task holds that close (`TaskGraph.holdingClose`, the reading that refuses the crewmate's merge card), so the captain could not merge it yet;
@@ -428,6 +439,7 @@ Nothing reads anyone's words.
   `paused` when the person paused it,
   the provider,
   a spent allowance's reset,
+  the person's own spending budget when that is what is spent,
   and the model a hold for usage credits stands on),
   so the line names the way back (`docs/quota.md`,
   "Typed cut-offs" and "An account that takes no turn"):
@@ -544,7 +556,11 @@ A line saved before the fact reads as saved, except one that reads "revised:" an
 A line saved before revisions kept their links says its links are unavailable (`isRevisedLine`).
 
 **A quiet revision** updates a decision without bringing it back or counting it as new.
-What a decision asks is its title, the fields its body asks in (`cardFormKey` in `src/shared/cardQuestions.ts`: inputs, selects, text areas, their labels and legends, and the body's scripts), its buttons, and, when its body has no field or is a playable preview, the body itself, as a plan the buttons agree to is (`askedChange` in `src/shared/quietRevision.ts`).
+What a decision asks is four things (`askedChange` in `src/shared/quietRevision.ts`).
+Its title.
+The fields its body asks in: inputs, selects, text areas, their labels and legends, and the body's scripts (`cardFormKey` in `src/shared/cardQuestions.ts`).
+Its buttons, each with its author's line on what follows the press.
+And the body itself, as a plan the buttons agree to is, when it has no field or is a playable preview.
 A plan card's Critique button and Critique block,
 and a Review finding card's Advise button and Advice block,
 are the app's own,

@@ -519,7 +519,11 @@ export const workingCopyOrders = {
    * own discard of a kept copy, removed with whatever it holds
    * (`working-copy-shape.md`). With `sayMounts` (`mounted-folders-stay.md`) a
    * copy that stays because something is mounted in it is answered with
-   * `mounts`; without it, the order fails as any refusal does.
+   * `mounts`; without it, the order fails as any refusal does. `tellInUse`: a
+   * copy a program is using, which stays whole, is answered as `refused`
+   * rather than as an error's words (`working-copy-in-use.md`). `left`: the
+   * folder there was not the task's copy and stands as it was
+   * (`folder-not-the-tasks.md`).
    */
   "inf:working-copy:retire": {
     effect: "change",
@@ -527,8 +531,15 @@ export const workingCopyOrders = {
       kept: commitSchema.nullable(),
       discard: z.literal(true).optional(),
       sayMounts: z.literal(true).optional(),
+      tellInUse: z.literal(true).optional(),
     }),
-    response: doneSchema.extend({ mounts: unremovedMountsSchema.optional() }),
+    response: z.union([
+      doneSchema.extend({
+        mounts: unremovedMountsSchema.optional(),
+        left: z.literal(true).optional(),
+      }),
+      z.object({ refused: z.literal("in-use"), reason: z.string() }),
+    ]),
   },
   /**
    * One piece of an artifact the home downloaded for the task's crewmate,

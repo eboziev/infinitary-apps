@@ -123,6 +123,7 @@
   "taskFilesNone": "Noch keine Karte dieser Aufgabe enthält eine Datei, ein Bild, eine Aufnahme oder einen Tonclip.",
   "taskFilesOpenPicture": "Bild öffnen: {alt}",
   "taskFilesPlayRecording": "Aufnahme abspielen: {caption}",
+  "taskFolderGone": "{task} kann nicht weitergehen: Der Ordner fehlt auf dem Computer, auf dem dein erster Offizier lebt. Nichts wurde gesendet oder gestartet. Um die Arbeit neu zu machen, gib die Aufgabe auf und drücke „Erneut starten“.",
   "taskGroupBacklog": "Backlog",
   "taskGroupLanded": "Erledigt, 7 T.",
   "taskGroupPutOffByYou": "Von dir verschoben",
@@ -269,6 +270,7 @@
   "taskStartAnywayMemory": "{computer} hat wenig freien Arbeitsspeicher. Diese Aufgabe zu starten kann den Computer verlangsamen.",
   "taskStartAnywayProcessor": "{computer} ist mit anderer Arbeit ausgelastet. Diese Aufgabe zu starten kann den Computer verlangsamen.",
   "taskStartAnywayWarning": "{computer} hat wenig Arbeitsspeicher. Diese Aufgabe zu starten kann den Computer verlangsamen.",
+  "taskStartWaitsBudget": "{task} wartet auf das Budget von {budget} bei {provider} auf {name}, das um {time} zurückgesetzt wird. Sie startet danach von selbst und läuft nie stattdessen auf {here}.",
   "taskStartWaitsTag": "{task} kann noch nicht starten: Sie startet, sobald eines der Tags ihres Projekts die gesamte zusammengeführte Arbeit enthält, auf die sie wartet.",
   "taskStartWithFirstmate": "{task} liegt schon bei deinem ersten Offizier: Er erledigt sie mit seinen eigenen Werkzeugen, daher startet sie kein Crewmitglied.",
   "taskStatusAnswerReady": "Antwort bereit",
@@ -361,6 +363,7 @@
   "taskWaitBackgroundRunningSince": "Hintergrundarbeit, läuft seit {time}",
   "taskWaitBackgroundWork": "Hintergrundarbeit",
   "taskWaitBacklog": "Wartet auf Starten",
+  "taskWaitBudget": "Budget von {budget} bei {provider}",
   "taskWaitChainUntil": "Wartet auf {on}. {end} wartet bis {time}",
   "taskWaitChainUpdate": "Wartet auf {on}. {end} wartet auf ein App-Update",
   "taskWaitChainVia": "Wartet auf {on}, das auf {end} wartet",
@@ -386,5 +389,6 @@
   "taskWaitOnUntil": "Wartet auf {on}. Das wartet bis {time}",
   "taskWaitOnUpdate": "Wartet auf {on}. Das wartet auf ein App-Update",
   "taskWaitScheduledContinuation": "Geplante Fortsetzung",
-  "taskWaitScheduledStart": "Geplanter Start"
+  "taskWaitScheduledStart": "Geplanter Start",
+  "taskWaitsBudgetThere": "{task} wartet auf das Budget von {budget} bei {provider} auf {name}, das um {time} zurückgesetzt wird."
 }

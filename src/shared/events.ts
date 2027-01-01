@@ -179,6 +179,8 @@ export const cutOffSchema = z.object({
   creditsState: z.enum(CREDITS_REFUSED_STATES).optional(),
   /** The address the refusal came back from (`gateway-refusal.md`). */
   gateway: gatewayRefusalSchema.optional(),
+  /** What is spent is a limit set at the provider on the key itself (docs/quota.md, "A limit set at OpenRouter"). */
+  spendingLimit: z.literal(true).optional(),
 });
 
 /**
@@ -231,6 +233,19 @@ export const turnFailedSchema = z.object({
    */
   windowTooSmall: z.literal(true).optional(),
   /**
+   * Beside `contextOverflow`: the provider refused to summarize the
+   * conversation while its model answered ordinary requests there, so the
+   * conversation ends and a new one goes on (`summary-refused.md`). `error`
+   * holds the provider's words. Absent on an older side.
+   */
+  summaryRefused: z.literal(true).optional(),
+  /**
+   * The folder the session runs in, when it was not there as the turn failed
+   * (`missing-folder.md`): the task's words go again once it is back. Set by
+   * the computer that ran the turn; absent on an older side.
+   */
+  folderMissing: z.string().optional(),
+  /**
    * The model refused the conversation (the API's `stop_reason`
    * `refusal`), with the provider's category when it named one. Absent
    * from a backend that reports prose only, and on an older side.
@@ -280,6 +295,8 @@ export const turnFailedSchema = z.object({
   crewmate: z.string().optional(),
   title: z.string().optional(),
 });
+
+export type TurnFailed = z.infer<typeof turnFailedSchema>;
 
 export const fmEventSchema = z.discriminatedUnion("type", [
   z.object({

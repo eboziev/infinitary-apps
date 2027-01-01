@@ -108,6 +108,7 @@
   "taskFilesNone": "这个任务的卡片还没有文件、图片、录屏或声音片段。",
   "taskFilesOpenPicture": "打开图片：{alt}",
   "taskFilesPlayRecording": "播放录屏：{caption}",
+  "taskFolderGone": "{task} 无法继续：你的大副所在的电脑上没有它的文件夹。没有发送或启动任何内容。要重新做这项工作，请放弃任务，然后按“重新开始”。",
   "taskGroupBacklog": "待办",
   "taskGroupLanded": "完成，7 天",
   "taskGroupPutOffByYou": "你已推迟",
@@ -252,6 +253,7 @@
   "taskStartAnywayMemory": "{computer} 的可用内存不多。开始这个任务可能会让它变慢。",
   "taskStartAnywayProcessor": "{computer} 正忙于其他工作。开始这个任务可能会让它变慢。",
   "taskStartAnywayWarning": "{computer} 的内存不足。开始这个任务可能会让它变慢。",
+  "taskStartWaitsBudget": "{task} 在等 {name} 上 {provider} {budget}的预算，将在 {time} 重置。重置后它会自己开始，绝不会改在{here}上运行。",
   "taskStartWaitsTag": "暂时无法开始 {task}：当其项目的某个标签包含它所等待的全部已合并工作时，它才会开始。",
   "taskStartWithFirstmate": "{task} 已交给你的大副：它用自己的工具完成这项工作，所以不会有船员开始它。",
   "taskStatusAnswerReady": "回答已就绪",
@@ -342,6 +344,7 @@
   "taskWaitBackgroundRunningSince": "后台工作，自 {time} 起运行",
   "taskWaitBackgroundWork": "后台工作",
   "taskWaitBacklog": "等待开始",
+  "taskWaitBudget": "{provider} {budget}的预算",
   "taskWaitChainUntil": "正在等待 {on}。{end} 等到 {time}",
   "taskWaitChainUpdate": "正在等待 {on}。{end} 在等待应用更新",
   "taskWaitChainVia": "正在等待 {on}，它在等待 {end}",
@@ -367,5 +370,6 @@
   "taskWaitOnUntil": "正在等待 {on}。它等到 {time}",
   "taskWaitOnUpdate": "正在等待 {on}。它在等待应用更新",
   "taskWaitScheduledContinuation": "计划继续",
-  "taskWaitScheduledStart": "计划开始"
+  "taskWaitScheduledStart": "计划开始",
+  "taskWaitsBudgetThere": "{task} 在等 {name} 上 {provider} {budget}的预算，将在 {time} 重置。"
 }

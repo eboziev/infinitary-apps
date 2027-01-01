@@ -218,6 +218,7 @@ plus a populated Info document only during the same task’s tab visit and the t
 
 - **Shown**: the selected entry, in flow; the shell measures only it.
 - **Prepared successor** (`warm`): the entry a close would bring up - `dismissalSuccessor`, the same action-specific `departureIndex` rule the stack uses, never the next arrow - drawn invisibly at its own final width once its thread history is read, with only its body (no chrome), inert and hidden from assistive technology.
+  It lies under the shown card, because iOS Safari gives a finger's drag to the frame on top, even an inert one nobody can see.
   Hide on a task record or past card prepares the first live card, even if already read; ordinary departure prepares the first unread card, falling back to the live card after the shown one, then the one before it, then a held entry.
   A live card opened from the conversation has no prepared successor: the conversation comes back in its place, and it draws when shown.
   Any ordinary ready card is prepared, with a script or without: its page is born held (below), so nothing of its own runs before it is shown.
@@ -300,6 +301,10 @@ It measures a card as laid out, never as drawn:
 the last frames of an arrival draw it under half a pixel short,
 and a card sized by them would rest with a scrollbar and nothing to scroll (`tests/browser/card-settles-whole.test.tsx`).
 Initial thread history resolves before a body is born, so a card/pair is not born at a provisional width.
+A card the home lists with no thread (`Card.hasThread`,
+`src/shared/contract-changes/card-has-thread.md`) has that history already,
+so its body is born at once while the read of its thread is still out (`loadThread`);
+a card listed with one, and every card of an older home, waits for the read (`tests/browser/card-draws-with-no-thread.test.tsx`).
 Stage widths and folded rails resolve without easing; widths never tween.
 The shell stays at the previous height, bounded by current chrome and the stage envelope, until the shown entry is ready, then eases height only over the shared 360ms with the glide (`--ease-out`) and a fixed centre.
 An entry revealed by expiry follows the held shell again while its body is pending, rather than keeping its unseen natural layout, so later body growth cannot move a control during a pointer press.
@@ -735,6 +740,11 @@ such as 1100 × 720 or the smallest window,
 or a short window at a larger size),
 or over a stack of collapsed headers at any size.
 `usePromptFoot` (`app/promptFoot.ts`, in `HomePrompt`) measures the collapsed panels at a rail's foot that share columns with the input, each only within its rail so a folded rail counts for nothing, and publishes how high the highest reaches above the floor as `--prompt-panels`.
+The floor is the bottom of the input's containing block,
+which keeps the part of a pixel a Size can leave in the page's height (426.67 page px for a 640px window at 150%),
+where `innerHeight` rounds it,
+down on some displays,
+and would put the input over the headers by that part.
 A rail that already ends above the input, because it holds an expanded panel ("Expanded panels beside the input"), has no header at its foot for the input to stand on, so its collapsed panels count for nothing either; a header-only rail is the exception ("The header-only fallback").
 With no card up, `--prompt-floor` is the larger of that and `--prompt-floor-base`, the foot the window and the notices give, so the input stands on the headers, and the card's cap and the stage's centre follow it as they do for a notice.
 While a card is up (`data-card-stack-open`) the floor stays at `--prompt-floor-base`, so the card keeps the room the short-window rule gives it.

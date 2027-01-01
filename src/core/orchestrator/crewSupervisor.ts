@@ -6,11 +6,14 @@ import { waitingForMaintainers } from "@shared/contributions";
 import type { CrewSpeed } from "@shared/crewSpeed";
 import { computerForgeName } from "@shared/deviceSetup";
 import { hasChangeRequests } from "@shared/forge";
+import * as m from "@shared/i18n/messages.generated";
 import { saidPart } from "@shared/i18n/said";
+import { failureOf, SaidError } from "@shared/i18n/saidError";
 import { speedOfferFor } from "@shared/providers";
 import { compareSemver } from "@shared/semver";
 import type { ServedWakeOrigin } from "@shared/servedFrame";
 import type { EffectiveTaskPolicies, TaskPolicyEdits } from "@shared/taskPolicies";
+import { notInPlace } from "../computers/copyClose";
 import { resolveFirstmateCardId } from "../pi/cardTool";
 import type { PlacedHost } from "../placed/crewMachines";
 import type { HoursEnd } from "../placed/hoursEnd";
@@ -31,6 +34,7 @@ import { CaptainOverrides } from "./captainOverrides";
 import { CardActions } from "./cardActions";
 import { choiceLane, type OwnCardWrite } from "./cardEmit";
 import { CardService } from "./cardService";
+import { pressedBeforeItReopened } from "./cardSubmissionValue";
 import { CostLimits } from "./costLimits";
 import { CrewBrief } from "./crewBrief";
 import type { CrewCore } from "./crewCore";
@@ -82,6 +86,7 @@ import { Reviews } from "./reviews";
 import { ownMergeThread, reworkHold } from "./reworkHold";
 import { reworkHoldHostOf } from "./reworkHoldHost";
 import { RuleNotes, type RuleNotesRules } from "./ruleNotes";
+import { SandboxLacks } from "./sandboxLacks";
 import { endReadsCutOff } from "./secondReads";
 import { SettleFacts } from "./settleCardFacts";
 import { createSettleOwners, type SettleOwners } from "./settleOwners";
@@ -126,7 +131,7 @@ export class CrewSupervisor {
   private readonly tasks = new Map<string, TaskRuntime>();
 
   /** The facts a settle card's task writes on the card: its fact strip and its follow-ups. */
-  private readonly settleFacts: SettleFacts;
+  readonly settleFacts: SettleFacts;
   /**
    * Every part a reworked merge card's hold reads is built (INF-6241): the
    * card stack restores before the watch's postures and the ladder exist,
@@ -160,6 +165,7 @@ export class CrewSupervisor {
   readonly updates: CrewUpdates;
   /** Each task's cost limit: the hold a task past it meets, and the captain's answer. */
   readonly costLimits: CostLimits;
+  readonly sandbox: SandboxLacks;
   /** The crew a restart or an update cut, watched until each carries on or stops. */
   private readonly restarts: RestartWatch;
   private readonly placedSessions: CrewSessionPlacement;
@@ -358,6 +364,9 @@ export class CrewSupervisor {
       get reviews() {
         return supervisor.reviews;
       },
+      get sandbox() {
+        return supervisor.sandbox;
+      },
       get settling() {
         return supervisor.settling;
       },
@@ -402,6 +411,7 @@ export class CrewSupervisor {
     this.placedSessions = new CrewSessionPlacement(core, (taskId, held) =>
       this.placedLetGo(taskId, held),
     );
+    this.sandbox = new SandboxLacks(core);
     this.costLimits = new CostLimits(options, {
       now: this.now,
       runtimes: () => this.tasks.values(),
@@ -448,6 +458,7 @@ export class CrewSupervisor {
       newerMessages: this.facts.newerMessages,
       settleFacts: (taskId, part, target) => this.settleFacts.strip(taskId, part, target),
       theirMark: (card) => this.settleFacts.theirMark(card),
+      ...(options.newVersions ? { newVersions: options.newVersions } : {}),
       withTheirStory: (card) =>
         options.theirStories?.draw(card, this.settleFacts.theirStory(card), () =>
           this.cards.scheduleBroadcast(),
@@ -455,6 +466,7 @@ export class CrewSupervisor {
       mergeLabel: (card) => this.cardActions.merges.mergeLabel(card),
       sendOnlyRound: (card) => this.cardActions.merges.sendOnlyRound(card),
       mergeAnyway: (card) => this.cardActions.merges.mergeAnyway(card),
+      mergeWithoutApproval: (card) => this.cardActions.merges.mergeWithoutApproval(card),
       mergeBehind: (card) => this.cardActions.merges.mergeBehind(card),
       mergeFellBehind: (cardId, behind) => this.cardActions.merges.mergeFellBehind(cardId, behind),
       holdsUntilMerge: (card) => this.storyNotes.holdsUntilMerge(card),
@@ -553,6 +565,9 @@ export class CrewSupervisor {
       placement: this.placement,
       runtime: (taskId) => this.tasks.get(taskId),
       releaseSession: (runtime) => this.sessions.releaseSession(runtime),
+      releaseForMove: (runtime) => this.sessions.releaseForMove(runtime),
+      moveWaits: (taskId) => this.sessions.moveWaits(taskId),
+      moveWaitsThere: (taskId) => this.sessions.moveWaitsThere(taskId),
       forgetRuntime: (taskId) => this.tasks.delete(taskId),
       resumeTask: (taskId, actor, move) => this.sessions.resumeTask(taskId, actor, move),
       deliverPendingToTask: (task) => this.turns.deliverPendingToTask(task),
@@ -577,6 +592,7 @@ export class CrewSupervisor {
       stopForSwitch: (taskId) => this.steer.interruptFromCrewmateTab(taskId, { switching: true }),
       carryOn: (task) => this.turns.carryOnUnlessHeld(task),
       tellFirstmate: (taskId, wake) => this.routeCrewEvent(taskId, wake, "agent"),
+      leavesSandbox: (taskId) => this.sandbox.leaving(taskId),
     });
     this.hoursEnd = options.hoursEnd && hoursEndOf(options.hoursEnd, options, this);
     const runbooks = options.runbooks;
@@ -618,7 +634,7 @@ export class CrewSupervisor {
       localRepair: (taskId, clash, actor) =>
         this.cardActions.merges.localRepair(taskId, clash, actor),
       answerDoneHeld: (card, stillAsks) => this.cardActions.tellAnswerDone(card, stillAsks),
-      appApprovalEnded: (taskId, ended, why) => this.crewmateCards.giveBack(taskId, ended, why),
+      appApprovalEnded: (...ended) => this.crewmateCards.giveBack(...ended),
       keptStopped: (taskId, wake) => {
         const still = this.options.tasks.get(taskId);
         if (!still || TaskService.isClosed(still)) return;
@@ -676,6 +692,7 @@ export class CrewSupervisor {
       },
       ...(options.closePullRequest ? { closePullRequest: options.closePullRequest } : {}),
       ...(options.readPull ? { readPull: options.readPull } : {}),
+      ...(options.openPulls ? { openPulls: options.openPulls } : {}),
       ...(options.mergedStory ? { mergedStory: options.mergedStory } : {}),
       assessRepair: (taskId) => this.reviews.assessRepair(taskId),
       fileFolderRepair: (merged, refusal) => this.inPlaceWork.fileFolderRepair(merged, refusal),
@@ -713,8 +730,9 @@ export class CrewSupervisor {
         ...(machines ? { placedStatus: (taskId: string) => machines.workStatus(taskId) } : {}),
         ...(machines?.retireMoved
           ? {
-              retireThere: (deviceId: string, taskId: string) =>
-                machines.retireMoved?.(deviceId, taskId, this.now()) ?? Promise.resolve(),
+              retireThere: async (deviceId: string, taskId: string) =>
+                (await machines.retireMoved?.(deviceId, taskId, this.now()))?.stands &&
+                notInPlace({ name: machines.nameOf(deviceId) ?? deviceId }),
             }
           : {}),
         moving: (taskId) => this.moves.isMoving(taskId),
@@ -1529,8 +1547,9 @@ export class CrewSupervisor {
   /**
    * The retention purge control (D-13): the one destructive control. Every
    * task, its worktree, its session JSONL, its cards, lane, timeline and
-   * links go; projects stay. A task folder that refused removal is the
-   * answer's `refusal`, once every task has gone (`removePurgedFolders`).
+   * links go; projects stay. A task folder that refused removal, or a folder
+   * in a copy's place that is not its task's (`folderAtCopy`), is named in
+   * the answer's `refusal`, once every task has gone (`removePurgedFolders`).
    */
   async purgeAllTasks(): Promise<{ purged: number; refusal?: unknown }> {
     const records = this.options.tasks.list();
@@ -1562,13 +1581,17 @@ export class CrewSupervisor {
       this.options.purgedFolders,
     );
     for (const record of records) {
-      if (record.worktreeDir && record.workspaceState !== "removed") {
+      const folder = record.worktreeDir;
+      if (folder && record.workspaceState !== "removed") {
         await this.options.workspace
           .removeTaskWorktree({
             taskId: record.id,
-            cwd: record.worktreeDir,
+            cwd: folder,
             branch: record.branch,
             repoDir: record.repoDir,
+          })
+          .then((left) => {
+            if (left) refusals.push(new SaidError(saidPart("recordFolderNotTaskCopy", { folder })));
           })
           .catch((refused: unknown) => refusals.push(refused));
       }
@@ -1588,7 +1611,10 @@ export class CrewSupervisor {
     this.options.tasks.archive.purge();
     this.cards.scheduleBroadcast();
     this.facts.broadcastCrewCounts();
-    return { purged: records.length, ...(refusals.length > 0 ? { refusal: refusals[0] } : {}) };
+    return {
+      purged: records.length,
+      ...(refusals.length > 0 ? { refusal: failureOf(refusals) } : {}),
+    };
   }
 
   /** The corner only puts a card aside (INF-2794); it never reaches the card's author. */
@@ -1604,6 +1630,9 @@ export class CrewSupervisor {
     // cannot take them is refused, so they stay in the field.
     // Its notes, files and pictures go with them (`choice-attachments.md`).
     const words = this.cardActions.notePress(value);
+    const standing = this.cards.ended.get(cardId) ?? this.cards.shown(cardId);
+    if (standing && pressedBeforeItReopened(standing, submission))
+      throw new Error(m.cardPressedSinceNew());
     // An ended card's one button is Close, which tells nobody (INF-3071): its
     // words go as the reply its field already sends, before it closes.
     if (this.cards.ended.has(cardId)) {
@@ -1621,8 +1650,7 @@ export class CrewSupervisor {
     const closesTask = card !== undefined && this.cards.doneClosesTask(card);
     const pressed = card ? this.cards.pressNote(card, submission) : undefined;
     if (!card || !pressed) {
-      if (words)
-        throw new Error("This card changed before your press went; your words stay in its field.");
+      if (words) throw new Error(card ? m.cardPressedSinceNew() : m.cardPressedClosed());
       return;
     }
     // A read that carries words is told in the same turn as the words.

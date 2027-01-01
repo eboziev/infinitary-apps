@@ -100,6 +100,7 @@ This is a transport lifetime, not the account Pause policy.
   A checked model carries the answer's HTTP `status` and that `reason` beside its `category`, never in the error's message (`custom-check-refusal-reason.md`).
   A turn such a refusal fails records "The server refused the request (<status>).", with the status and never the reason, so the crew reads it as a refusal and three alike hold the task as stuck at its provider ([the inbox](inbox.md), "Stuck at its provider"); every other failed turn records its category's words (`customApiStream`).
   The turn carries that reason beside its words (`customRefusalReason`, `turn_failed`'s `serverReason`): the task's timeline keeps it, the failure's feed line closes with it in the reader's language around it (`feedServerReason`), the first mate's wake quotes it, and the stuck count compares it with the words, so refusals that share a status but not a cause count apart.
+  For a connection whose address is `openrouter.ai`, a 402 or 403 is instead read for OpenRouter's documented fields and named by them ([allowances](quota.md#a-limit-set-at-openrouter)).
   A model-list error is not read.
   Raw network/TLS errors and abort reasons are also discarded, without a raw `cause`.
   Successful replies expose only a validated JSON/SSE content type, not arbitrary headers, links or request IDs.
@@ -403,6 +404,14 @@ Profile and retention edits require a new check; a failed replacement leaves the
 The check, model menu and actual request share `customPiModel`; no parallel reduced definition exists.
 Pi resolves supported levels, then the first mate applies its existing visible levels, duplicate suppression and downward/Quick policy.
 Cache retention is opt-in and independent of Responses storage consent; no-cache requests carry no retention key, though the server may cache automatically.
+A summary asks for no cache at any setting,
+as Pi asks for its summaries (`cacheRetention` none),
+since no later request reads its prompt back;
+it carries no cache marks,
+session cache key or retention option,
+so only the server's own caching applies (`customApiStream`).
+Every checked line lists None, so the line's check covers that summary without a request of its own.
+A server that refuses it with a 4xx answer gets the summary once more at the line's own setting, the form its check sent; a second refusal ends the summary as any refusal does.
 A requested session cache key never becomes server-saved conversation continuation or an affinity header.
 The one routing header sent is OpenCode's: a connection whose address is `opencode.ai` or one of its subdomains sends `x-opencode-session` on every check and chat request, carrying the conversation's ID (the check's own fingerprint during Save), because OpenCode refuses generation requests without it; a header of that name the person added is sent instead, and the model list never carries it.
 A connection whose address is `openrouter.ai` or one of its subdomains also names Infinitary to OpenRouter's app rankings on every request,
